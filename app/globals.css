@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color scheme for RML brand - deep green, gold, and white */
+  --background: oklch(1 0 0); /* White background */
+  --foreground: oklch(0.25 0.02 152); /* Deep green text */
+  --card: oklch(0.98 0.005 120); /* Light card background */
+  --card-foreground: oklch(0.25 0.02 152); /* Deep green card text */
+  --popover: oklch(1 0 0); /* White popover */
+  --popover-foreground: oklch(0.25 0.02 152); /* Deep green popover text */
+  --primary: oklch(0.25 0.02 152); /* Deep green primary */
+  --primary-foreground: oklch(1 0 0); /* White text on primary */
+  --secondary: oklch(0.85 0.12 85); /* Soft gold secondary */
+  --secondary-foreground: oklch(0.25 0.02 152); /* Deep green text on secondary */
+  --muted: oklch(0.96 0.005 120); /* Light muted background */
+  --muted-foreground: oklch(0.45 0.01 152); /* Muted green text */
+  --accent: oklch(0.75 0.15 85); /* Warm gold accent */
+  --accent-foreground: oklch(1 0 0); /* White text on accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.005 120); /* Light border */
+  --input: oklch(1 0 0); /* White input background */
+  --ring: oklch(0.25 0.02 152 / 0.2); /* Deep green ring with opacity */
+  --chart-1: oklch(0.55 0.15 200); /* Blue chart color */
+  --chart-2: oklch(0.65 0.18 45); /* Orange chart color */
+  --chart-3: oklch(0.6 0.15 152); /* Green chart color */
+  --chart-4: oklch(0.577 0.245 27.325); /* Red chart color */
+  --chart-5: oklch(0.55 0.15 300); /* Purple chart color */
+  --radius: 0.5rem; /* Rounded corners for approachable feel */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.25 0.02 152);
+  --sidebar-primary: oklch(0.85 0.12 85);
+  --sidebar-primary-foreground: oklch(0.25 0.02 152);
+  --sidebar-accent: oklch(0.75 0.15 85);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.9 0.005 120);
+  --sidebar-ring: oklch(0.25 0.02 152 / 0.1);
+  --font-open-sans: "Open Sans", sans-serif;
+  --font-montserrat: "Montserrat", serif;
+}
+
+.dark {
+  /* Dark mode colors maintaining RML brand consistency */
+  --background: oklch(0.15 0.01 152);
+  --foreground: oklch(0.95 0.005 120);
+  --card: oklch(0.18 0.01 152);
+  --card-foreground: oklch(0.95 0.005 120);
+  --popover: oklch(0.15 0.01 152);
+  --popover-foreground: oklch(0.95 0.005 120);
+  --primary: oklch(0.85 0.12 85);
+  --primary-foreground: oklch(0.15 0.01 152);
+  --secondary: oklch(0.25 0.02 152);
+  --secondary-foreground: oklch(0.95 0.005 120);
+  --muted: oklch(0.22 0.01 152);
+  --muted-foreground: oklch(0.7 0.005 120);
+  --accent: oklch(0.75 0.15 85);
+  --accent-foreground: oklch(0.15 0.01 152);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0.005 120);
+  --border: oklch(0.25 0.01 152);
+  --input: oklch(0.22 0.01 152);
+  --ring: oklch(0.85 0.12 85 / 0.3);
+  --chart-1: oklch(0.6 0.18 200);
+  --chart-2: oklch(0.7 0.2 45);
+  --chart-3: oklch(0.65 0.18 152);
+  --chart-4: oklch(0.6 0.25 27.325);
+  --chart-5: oklch(0.6 0.18 300);
+  --sidebar: oklch(0.18 0.01 152);
+  --sidebar-foreground: oklch(0.95 0.005 120);
+  --sidebar-primary: oklch(0.75 0.15 85);
+  --sidebar-primary-foreground: oklch(0.15 0.01 152);
+  --sidebar-accent: oklch(0.25 0.02 152);
+  --sidebar-accent-foreground: oklch(0.95 0.005 120);
+  --sidebar-border: oklch(0.25 0.01 152);
+  --sidebar-ring: oklch(0.75 0.15 85 / 0.2);
+}
+
+@theme inline {
+  /* Updated font variables for RML typography */
+  --font-sans: var(--font-open-sans);
+  --font-serif: var(--font-montserrat);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Added smooth scrolling and improved focus styles */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Enhanced focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Custom scrollbar styles */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+/* Added custom animations for enhanced user experience */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation for call-to-action elements */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
